@@ -14,7 +14,7 @@ public class ValidatePaymentRules {
         Rule positiveAmount = new RuleBuilder()
                 .name("Positive amount")
                 .description("Amount must be positive")
-                .when(facts -> facts.get("amountPositive").equals(false))
+                .when(facts -> Boolean.FALSE.equals(facts.get("amountPositive")))
                 .then(facts -> {
                     validatablePayment.setValid(false);
                     validatablePayment.setError(validatablePayment.getError() + "Amount must be positive. ");
@@ -24,7 +24,7 @@ public class ValidatePaymentRules {
         Rule type1 = new RuleBuilder()
                 .name("TYPE1 for EUR payments")
                 .description("TYPE1 is only applicable for EUR payments")
-                .when(facts -> facts.get("type").equals("TYPE1") && !facts.get("currency").equals("EUR"))
+                .when(facts -> "TYPE1".equals(facts.get("type")) && !"EUR".equals(facts.get("currency")))
                 .then(facts -> {
                     validatablePayment.setValid(false);
                     validatablePayment.setError(validatablePayment.getError() + "TYPE1 is only applicable for EUR payments. ");
@@ -34,7 +34,7 @@ public class ValidatePaymentRules {
         Rule type2 = new RuleBuilder()
                 .name("TYPE2 for USD payments")
                 .description("TYPE2 is only applicable for USD payments")
-                .when(facts -> facts.get("type").equals("TYPE2") && !facts.get("currency").equals("USD"))
+                .when(facts -> "TYPE2".equals(facts.get("type")) && !"USD".equals(facts.get("currency")))
                 .then(facts -> {
                     validatablePayment.setValid(false);
                     validatablePayment.setError(validatablePayment.getError() + "TYPE2 is only applicable for USD payments. ");
@@ -44,7 +44,7 @@ public class ValidatePaymentRules {
         Rule type1Details = new RuleBuilder()
                 .name("TYPE1 details field")
                 .description("TYPE1 has additional field 'details' (text) which is mandatory")
-                .when(facts -> facts.get("type").equals("TYPE1") && StringUtils.isEmpty(facts.get("details")))
+                .when(facts -> "TYPE1".equals(facts.get("type")) && !StringUtils.hasLength(facts.<String>get("details")))
                 .then(facts -> {
                     validatablePayment.setValid(false);
                     validatablePayment.setError(validatablePayment.getError() + "TYPE1 has additional field 'details' (text) which is mandatory. ");
@@ -63,11 +63,18 @@ public class ValidatePaymentRules {
 
     public Facts defineFacts(Payment payment, ValidatablePayment validatablePayment) {
         Facts facts = new Facts();
-        facts.put("amount", payment.getAmount());
-        facts.put("amountPositive", validatablePayment.isAmountPositive());
-        facts.put("currency", payment.getCurrency());
-        facts.put("type", payment.getType().toString());
-        facts.put("details", payment.getDetails());
+        putIfPresent(facts, "amount", payment.getAmount());
+        putIfPresent(facts, "amountPositive", validatablePayment.isAmountPositive());
+        putIfPresent(facts, "currency", payment.getCurrency());
+        putIfPresent(facts, "type", payment.getType() == null ? null : payment.getType().toString());
+        putIfPresent(facts, "details", payment.getDetails());
         return facts;
+    }
+
+    // easy-rules 4 rejects null fact values; an absent fact reads back as null
+    private static void putIfPresent(Facts facts, String name, Object value) {
+        if (value != null) {
+            facts.put(name, value);
+        }
     }
 }

@@ -1,6 +1,6 @@
 package eu.justas.payments.api.dto;
 
-import javax.validation.constraints.*;
+import jakarta.validation.constraints.*;
 
 public class CreatePaymentRequest {
 

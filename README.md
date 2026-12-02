@@ -14,10 +14,11 @@ Compact RESTful web service for payments processing
 ## Prerequisites
 - Java 17 +
 
-## Installation
+## Installation and running the application
+Clone the repository
 ```
-$ mvn clean install
-$ mvn spring-boot:run
+$ ./mvnw clean install
+$ ./mvnw spring-boot:run
 ```
 
-Open: http://localhost:8080/swagger-ui/ 
+Open: http://localhost:8080/swagger-ui.html 

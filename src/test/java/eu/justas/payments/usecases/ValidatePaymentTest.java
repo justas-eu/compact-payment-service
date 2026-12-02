@@ -77,5 +77,23 @@ class ValidatePaymentTest {
         assertThat(validatablePayment.isValid(), is(true));
     }
 
+    @Test
+    void should_set_valid_for_type2_with_null_details() {
 
+        Payment payment = payment();
+        payment.setType(PaymentType.TYPE2);
+        payment.setCurrency("USD");
+        payment.setDetails(null);
+        ValidatablePayment validatablePayment = validatePayment.validate(payment);
+        assertThat(validatablePayment.isValid(), is(true));
+    }
+
+    @Test
+    void should_set_invalid_for_type1_with_null_details() {
+
+        Payment payment = payment();
+        payment.setDetails(null);
+        ValidatablePayment validatablePayment = validatePayment.validate(payment);
+        assertThat(validatablePayment.isValid(), is(false));
+    }
 }

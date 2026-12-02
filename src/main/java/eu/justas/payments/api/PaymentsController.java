@@ -7,8 +7,8 @@ import eu.justas.payments.domain.Payment;
 import eu.justas.payments.usecases.CalculateCancellationFee;
 import eu.justas.payments.usecases.CreatePayment;
 import eu.justas.payments.usecases.QueryPayments;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.security.InvalidParameterException;
 import java.util.Optional;
 import java.util.UUID;
@@ -44,8 +44,8 @@ public class PaymentsController {
 
     @RequestMapping(method = POST)
     @ApiResponses(value = {
-            @ApiResponse(code = 201, message = "Created. Payment created."),
-            @ApiResponse(code = 400, message = "Bad Request. Invalid request data.")})
+            @ApiResponse(responseCode = "201", description = "Created. Payment created."),
+            @ApiResponse(responseCode = "400", description = "Bad Request. Invalid request data.")})
     public ResponseEntity<?> create(@Valid
                            @RequestBody CreatePaymentRequest req) {
 
